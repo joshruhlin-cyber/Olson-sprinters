@@ -22,14 +22,9 @@ export const faqItems: FaqItem[] = [
       "We can do either. We regularly source base Sprinter vans ourselves, or if you already own one, we're happy to build on it after an inspection.",
   },
   {
-    question: "What kind of warranty comes with a build?",
-    answer:
-      "Every build includes a 2-year warranty on our workmanship (electrical, plumbing, cabinetry, and structural components). Manufacturer warranties on appliances and the base vehicle apply separately.",
-  },
-  {
     question: "Do you offer financing?",
     answer:
-      "We partner with a few lenders who specialize in specialty vehicle and RV financing. We can point you in the right direction once you're ready to move forward.",
+      "We don't offer financing directly, but taking out a loan through your bank is an encouraged option if you need to finance your purchase.",
   },
   {
     question: "Can I visit the shop to see a build in progress?",
