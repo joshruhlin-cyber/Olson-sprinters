@@ -52,8 +52,8 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href="mailto:hello@vandwellerz.com" className="hover:text-white">
-                hello@vandwellerz.com
+              <a href="mailto:vandwellerz1@gmail.com" className="hover:text-white">
+                vandwellerz1@gmail.com
               </a>
             </li>
             <li>Shop by appointment</li>

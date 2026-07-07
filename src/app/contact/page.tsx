@@ -23,11 +23,11 @@ export default function ContactPage() {
           <p className="mt-2 text-sm text-muted">(555) 555-0123</p>
         </a>
         <a
-          href="mailto:hello@vandwellerz.com"
+          href="mailto:vandwellerz1@gmail.com"
           className="rounded-2xl border border-border bg-surface p-6 hover:shadow-lg transition-shadow"
         >
           <p className="text-sm font-semibold">Email</p>
-          <p className="mt-2 text-sm text-muted">hello@vandwellerz.com</p>
+          <p className="mt-2 text-sm text-muted">vandwellerz1@gmail.com</p>
         </a>
         <div className="rounded-2xl border border-border bg-surface p-6">
           <p className="text-sm font-semibold">Shop Visits</p>
