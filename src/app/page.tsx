@@ -1,65 +1,150 @@
-import Image from "next/image";
+import Link from "next/link";
+import PlaceholderImage from "@/components/PlaceholderImage";
+import VanCard from "@/components/VanCard";
+import { inventory } from "@/lib/data/inventory";
+import { pastBuilds } from "@/lib/data/pastBuilds";
+import { reviews } from "@/lib/data/reviews";
 
 export default function Home() {
+  const featuredInventory = inventory.slice(0, 3);
+  const featuredBuilds = pastBuilds.slice(0, 2);
+  const featuredReview = reviews[0];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div>
+      <section className="relative overflow-hidden">
+        <PlaceholderImage
+          label="Hero photo of a finished Van Dwellerz build"
+          className="absolute inset-0 h-full w-full"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+        <div className="absolute inset-0 bg-primary-dark/60" />
+        <div className="relative mx-auto max-w-6xl px-6 py-28 sm:py-36 text-center text-white">
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight">
+            Custom Sprinter van conversions, built to be lived in.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+          <p className="mt-5 max-w-2xl mx-auto text-white/85 text-lg">
+            Van Dwellerz designs and builds Mercedes Sprinter vans for
+            full-time living, remote work, and long-haul travel. Browse our
+            current inventory or see what we can build for you.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/inventory"
+              className="rounded-full bg-accent px-6 py-3 text-sm font-medium hover:bg-accent-dark transition-colors"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              View Current Inventory
+            </Link>
+            <Link
+              href="/capabilities"
+              className="rounded-full border border-white/40 px-6 py-3 text-sm font-medium hover:bg-white/10 transition-colors"
             >
-              Learning
-            </a>{" "}
-            center.
+              See What We Can Build
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <div className="flex items-end justify-between gap-4 flex-wrap">
+          <div>
+            <h2 className="text-2xl font-semibold">Available now</h2>
+            <p className="text-muted mt-1">
+              Finished builds ready for their next owner.
+            </p>
+          </div>
+          <Link
+            href="/inventory"
+            className="text-sm font-medium text-accent hover:text-accent-dark"
+          >
+            View all inventory →
+          </Link>
+        </div>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredInventory.map((van) => (
+            <VanCard
+              key={van.slug}
+              href={`/inventory/${van.slug}`}
+              name={van.name}
+              subtitle={`${van.year} · ${van.model}`}
+              summary={van.summary}
+              badge={van.status}
+              image={van.images[0]}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-surface border-y border-border">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <div className="flex items-end justify-between gap-4 flex-wrap">
+            <div>
+              <h2 className="text-2xl font-semibold">Past builds</h2>
+              <p className="text-muted mt-1">
+                A look at conversions we&apos;ve completed for past clients.
+              </p>
+            </div>
+            <Link
+              href="/gallery"
+              className="text-sm font-medium text-accent hover:text-accent-dark"
+            >
+              View full gallery →
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {featuredBuilds.map((build) => (
+              <VanCard
+                key={build.slug}
+                href={`/gallery/${build.slug}`}
+                name={build.name}
+                subtitle={`${build.year} conversion`}
+                summary={build.summary}
+                image={build.images[0]}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <h2 className="text-2xl font-semibold text-center">
+          What past buyers say
+        </h2>
+        <div className="mt-8 max-w-2xl mx-auto rounded-2xl border border-border bg-surface p-8 text-center">
+          <p className="text-lg text-foreground/90">
+            &ldquo;{featuredReview.quote}&rdquo;
+          </p>
+          <p className="mt-4 text-sm font-medium">{featuredReview.name}</p>
+          <p className="text-sm text-muted">
+            {featuredReview.location} · {featuredReview.van}
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <div className="mt-6 text-center">
+          <Link
+            href="/reviews"
+            className="text-sm font-medium text-accent hover:text-accent-dark"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Read more reviews →
+          </Link>
         </div>
-      </main>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pb-24">
+        <div className="rounded-3xl bg-primary text-white px-8 py-14 text-center">
+          <h2 className="text-2xl sm:text-3xl font-semibold">
+            Don&apos;t see what you&apos;re looking for?
+          </h2>
+          <p className="mt-3 text-white/85 max-w-xl mx-auto">
+            We take on custom build commissions built entirely around how you
+            plan to live and travel.
+          </p>
+          <Link
+            href="/contact"
+            className="mt-6 inline-block rounded-full bg-white text-primary-dark px-6 py-3 text-sm font-medium hover:bg-white/90 transition-colors"
+          >
+            Start a Custom Build
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
