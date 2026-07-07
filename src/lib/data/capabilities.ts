@@ -8,7 +8,6 @@ export const capabilities: Capability[] = [
     items: [
       "Lithium battery banks from 100Ah to 800Ah",
       "Solar arrays up to 600W, roof or portable",
-      "Shore power and generator-ready hookups",
       "Custom control panels and app-based monitoring",
     ],
   },
@@ -17,9 +16,8 @@ export const capabilities: Capability[] = [
     description:
       "Galleys and water systems built around real cooking habits, not just a stock catalog layout.",
     items: [
-      "Induction, propane, or diesel cooktops",
-      "Fresh, grey, and black water tank systems",
-      "On-demand or tank-based hot water",
+      "Induction or propane cooktops",
+      "Fresh and grey water tank systems",
       "Custom cabinetry and counter layouts",
     ],
   },
@@ -30,7 +28,7 @@ export const capabilities: Capability[] = [
     items: [
       "Fixed beds, convertible benches, and bunk configurations",
       "Fold-down desks for remote work",
-      "Bench and dinette seating for four or more",
+      "Bench and dinette seating",
       "Custom storage, garages, and gear racks",
     ],
   },
@@ -39,7 +37,7 @@ export const capabilities: Capability[] = [
     description:
       "Systems built for the climates you'll actually be traveling through, from summer heat to winter camping.",
     items: [
-      "Diesel and propane heating systems",
+      "Diesel heating systems",
       "Roof-mounted and portable air conditioning",
       "Insulation packages rated for four-season use",
       "Ventilation fans with rain sensors",
@@ -48,11 +46,10 @@ export const capabilities: Capability[] = [
   {
     title: "Bathroom Options",
     description:
-      "From simple portable solutions to full wet baths, sized to fit your layout and priorities.",
+      "Portable and compact bathroom solutions, sized to fit your layout and priorities.",
     items: [
-      "Full wet baths with separate shower stalls",
       "Cassette and composting toilet options",
-      "Indoor and outdoor shower setups",
+      "Outdoor shower setups",
       "Compact combination bath layouts",
     ],
   },
@@ -64,7 +61,6 @@ export const capabilities: Capability[] = [
       "4x4 conversions and off-road suspension",
       "Roof racks, ladders, and awnings",
       "Exterior storage boxes and slide-out kitchens",
-      "Custom paint and wrap design",
     ],
   },
 ];
