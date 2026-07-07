@@ -21,10 +21,13 @@ export default function Header() {
       <div className="mx-auto max-w-6xl px-6 flex items-center justify-between h-18 py-4">
         <Link
           href="/"
-          className="text-xl font-semibold tracking-tight text-primary-dark"
+          className="flex items-baseline gap-2"
           onClick={() => setOpen(false)}
         >
-          Van Dwellerz
+          <span className="text-xl font-semibold tracking-tight text-primary-dark">
+            Van Dwellerz
+          </span>
+          <span className="text-xs text-muted">Est. 2020</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">
