@@ -16,6 +16,7 @@ export default function Home() {
         <PlaceholderImage
           label="Hero photo of a finished Van Dwellerz build"
           className="absolute inset-0 h-full w-full"
+          showLabel={false}
         />
         <div className="absolute inset-0 bg-primary-dark/60" />
         <div className="relative mx-auto max-w-6xl px-6 py-28 sm:py-36 text-center text-white">
