@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 const NAV_LINKS = [
   { href: "/inventory", label: "Current Inventory" },
   { href: "/gallery", label: "Past Builds" },
+  { href: "/build-progress", label: "Build Progress" },
   { href: "/capabilities", label: "What We Can Build" },
   { href: "/reviews", label: "Reviews" },
   { href: "/faq", label: "FAQ" },
